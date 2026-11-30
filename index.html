@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Caça-Palavras em PDF</title>
+<meta name="description" content="Crie caça-palavras em PDF com três níveis de dificuldade, gabarito e desenhos para colorir. Grátis, direto no navegador.">
+<meta name="theme-color" content="#1a8fc4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Raleway:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="card" aria-labelledby="t">
+<h1 id="t">Gerar caça-palavras</h1>
+<form id="f">
+<label for="w">Palavras <small>(separadas por espaço, vírgula ou nova linha) - máximo 60 palavras</small></label>
+<textarea id="w" rows="5" placeholder="Ex.: Música, Dança, Palco, Show"></textarea>
+<div class="row"><output id="count" aria-live="polite">0/60 palavras</output><button type="button" id="ex" class="link">Usar exemplo</button></div>
+<label for="school">Instituição / Escola</label>
+<input type="text" id="school" maxlength="60" placeholder="Ex.: Escola Estadual Prof. Esmael" autocomplete="off">
+<label for="teacher">Professor(a)</label>
+<input type="text" id="teacher" maxlength="50" placeholder="Ex.: Prof. Esmael" autocomplete="off">
+<label for="theme">Tema das palavras</label>
+<input type="text" id="theme" maxlength="70" placeholder="Ex.: Gestão da Produção e Logística" autocomplete="off">
+<fieldset class="levels"><legend>Nível de dificuldade</legend>
+<label><input type="radio" name="lv" value="1"><span><b>Fácil</b>Horizontal e vertical</span></label>
+<label><input type="radio" name="lv" value="2" checked><span><b>Médio</b>Inclui diagonal</span></label>
+<label><input type="radio" name="lv" value="3"><span><b>Difícil</b>Inclui reverso</span></label>
+</fieldset>
+<label for="tema">Tema do desenho para colorir</label>
+<select id="tema"><option value="random">Surpresa</option><option value="mandala">Mandala</option><option value="flor">Flor</option><option value="estrela">Estrela</option><option value="coracao">Coração</option><option value="notas">Notas musicais</option><option value="microfone">Microfone</option></select>
+<details><summary>Opções avançadas</summary>
+<label for="title">Título da folha</label><input type="text" id="title" maxlength="30" placeholder="Caça-Palavras">
+<label class="chk"><input type="checkbox" id="acc" checked> Manter acentos na grade</label>
+<label class="chk"><input type="checkbox" id="key" checked> Incluir página de gabarito no PDF</label>
+</details>
+<div class="actions">
+<button class="btn green" type="submit">Gerar caça-palavras</button>
+<button class="btn blue" type="button" id="img">Gerar desenho para colorir</button>
+</div>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section id="out" class="card" hidden aria-labelledby="h2">
+<h2 id="h2">Seu caça-palavras</h2>
+<div class="gw"><div id="grid" class="grid" aria-label="Grade de letras. Toque nas letras para marcar."></div></div>
+<ul id="wl" class="words"></ul>
+<div class="actions">
+<label class="chk"><input type="checkbox" id="show"> Mostrar respostas</label>
+<button class="btn green" id="dl" type="button">Baixar PDF</button>
+<button class="btn ghost" id="again" type="button">Embaralhar de novo</button>
+</div>
+</section>
+
+<section id="out2" class="card" hidden aria-labelledby="h3">
+<h2 id="h3">Seu desenho para colorir</h2>
+<div id="art"></div>
+<div class="actions">
+<button class="btn blue" id="dlimg" type="button">Baixar PDF</button>
+<button class="btn ghost" id="dlpng" type="button">Baixar PNG</button>
+<button class="btn ghost" id="more" type="button">Outro desenho</button>
+</div>
+</section>
+
+<section class="card" id="tutorial" aria-labelledby="h4">
+<h2 id="h4">Como usar</h2>
+<ol class="steps">
+<li><b>Digite as palavras.</b> Use vírgula, espaço ou uma por linha, até 60 palavras. Palavras repetidas são removidas.</li>
+<li><b>Preencha o cabeçalho (opcional).</b> Escola, professor(a) e tema aparecem na folha impressa. Os dados ficam salvos só no seu navegador.</li>
+<li><b>Escolha o nível.</b> Fácil só tem palavras na horizontal e vertical, médio acrescenta diagonais e difícil também escreve de trás para frente.</li>
+<li><b>Clique em Gerar caça-palavras.</b> A grade aparece na tela e você pode jogar ali mesmo, tocando nas letras. Marque “Mostrar respostas” para conferir.</li>
+<li><b>Baixe o PDF.</b> O arquivo sai em A4, com o cabeçalho, a lista de palavras, a grade ocupando o resto da folha e o gabarito na segunda página.</li>
+<li><b>Quer algo para pintar?</b> Escolha um tema e clique em Gerar desenho para colorir. Baixe em PDF para imprimir ou em PNG.</li>
+</ol>
+<details><summary>Dúvidas frequentes</summary>
+<p>Tudo é feito no seu navegador, nenhuma palavra é enviada a servidores. Depois do primeiro acesso o site também funciona sem internet. A grade preenche toda a folha com letras de tamanho fixo; só se as palavras não couberem as letras diminuem um pouco.</p></details>
+</section>
+</main>
+<footer>Gerador de Caça-Palavras. Código aberto, veja o README para publicar no GitHub Pages.</footer>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
